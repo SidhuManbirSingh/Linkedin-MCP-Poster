@@ -1,0 +1,36 @@
+services:
+  linkedin-mcp:
+    image: stickerdaniel/linkedin-mcp-server:latest
+    container_name: linkedin-mcp-server
+    restart: unless-stopped
+    shm_size: "1gb"
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - linkedin_mcp_data:/home/pwuser/.linkedin-mcp
+    command:
+      - "--transport"
+      - "streamable-http"
+      - "--host"
+      - "0.0.0.0"
+      - "--port"
+      - "8000"
+      - "--path"
+      - "/mcp"
+
+  linkedin-login:
+    image: stickerdaniel/linkedin-mcp-server:latest
+    container_name: linkedin-mcp-login
+    profiles:
+      - login
+    shm_size: "1gb"
+    ports:
+      - "127.0.0.1:6080:6080"
+    volumes:
+      - linkedin_mcp_data:/home/pwuser/.linkedin-mcp
+    command:
+      - "--login"
+      - "--login-viewer"
+
+volumes:
+  linkedin_mcp_data:
